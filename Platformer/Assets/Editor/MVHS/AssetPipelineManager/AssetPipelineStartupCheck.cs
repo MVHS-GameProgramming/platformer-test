@@ -22,7 +22,7 @@ namespace MVHS
     [InitializeOnLoad]
     public static class AssetPipelineStartupCheck
     {
-        //[MenuItem("Tools/MVHS/Asset Pipeline Startup Check")]
+        [MenuItem("Tools/MVHS/Asset Pipeline Startup Check")]
         public static void RunCheck()
         {
             RunStartupCheck(true);
@@ -30,6 +30,7 @@ namespace MVHS
 
         static AssetPipelineStartupCheck()
         {
+            Debug.LogWarning($"Running Asset Pipeline Startup Check");
             EditorApplication.delayCall += () => RunStartupCheck(false);
         }
 
