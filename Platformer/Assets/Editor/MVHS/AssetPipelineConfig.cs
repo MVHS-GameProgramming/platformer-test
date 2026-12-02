@@ -66,5 +66,19 @@ namespace MVHS
             diskPath = diskPath.Replace("\\", "/");
             return diskPath;
         }
+
+        // Get the directory in projectFolders that are parent to path
+        public static string GetOwningProjectFolder(string path)
+        {
+            string best = null;
+            foreach (string folder in projectFolders)
+            {
+                if (path.StartsWith(folder, System.StringComparison.Ordinal) && (best == null || folder.Length > best.Length))
+                {
+                    best = folder;
+                }
+            }
+            return best;
+        }
     }
 }
